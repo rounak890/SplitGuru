@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  allowedDevOrigins: ['railing-womanlike-craftily.ngrok-free.dev', 'https://n74bs7sq-3000.inc1.devtunnels.ms', 'http://127.0.0.1:3000/', 'http://localhost:3000/'],
+  allowedDevOrigins: ['railing-womanlike-craftily.ngrok-free.dev', 'https://n74bs7sq-3000.inc1.devtunnels.ms', 'https://splitmate-lyart.vercel.app', 'https://splitmate-ac74z4u0n-rounak-geras-projects.vercel.app/'],
 
   typescript: {
     ignoreBuildErrors: true,

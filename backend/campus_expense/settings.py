@@ -99,8 +99,10 @@ WSGI_APPLICATION = 'campus_expense.wsgi.application'
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
-    # "https://railing-womanlike-craftily.ngrok-free.dev",
-    # "https://n74bs7sq-3000.inc1.devtunnels.ms"
+    "https://splitmate-lyart.vercel.app",
+    "https://splitmate-ac74z4u0n-rounak-geras-projects.vercel.app/",
+    "https://railing-womanlike-craftily.ngrok-free.dev",
+    "https://n74bs7sq-3000.inc1.devtunnels.ms"
 ]
 
 DATABASES = {
