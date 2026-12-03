@@ -2,7 +2,8 @@
 
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
-import { ArrowLeftRight, ChartNoAxesColumn, ChevronDown, CircleUserRound, LayoutDashboard, LogOut, ReceiptText, UserPlus, UsersRound, WalletCards } from 'lucide-react'
+import { useState } from 'react'
+import { ArrowLeftRight, ChartNoAxesColumn, ChevronDown, CircleUserRound, LayoutDashboard, LogOut, Menu, ReceiptText, UserPlus, UsersRound, WalletCards, X } from 'lucide-react'
 import { useAuth } from '@/lib/auth-context'
 
 const links = [
@@ -18,20 +19,32 @@ export function AppShell({ children, title }: { children: React.ReactNode; title
   const pathname = usePathname()
   const router = useRouter()
   const { clearTokens, tokens } = useAuth()
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   return (
     <div className="min-h-screen bg-[#f8fafc] text-[#17172e] md:flex">
-      <aside className="flex w-full shrink-0 flex-col border-b border-[#eeedfa] bg-white px-4 py-4 md:sticky md:top-0 md:h-screen md:w-[258px] md:border-b-0 md:border-r md:px-5 md:py-6">
-        <Link href="/" className="mb-5 flex items-center gap-3 px-1 md:mb-10">
+      <aside className="relative z-20 flex w-full shrink-0 flex-row flex-wrap items-center justify-between border-b border-[#eeedfa] bg-white px-4 py-3 md:sticky md:top-0 md:h-screen md:w-[258px] md:flex-col md:flex-nowrap md:items-stretch md:justify-start md:border-b-0 md:border-r md:px-5 md:py-6">
+        <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-3 px-1 md:mb-10">
           <span className="grid size-10 place-items-center rounded-xl bg-[#6256df] text-white"><WalletCards size={21} /></span>
           <span><span className="block text-lg font-bold tracking-tight">SplitMate</span><span className="block text-xs text-[#77778f]">Campus Ledger Suite</span></span>
         </Link>
+        <button
+          type="button"
+          aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={mobileMenuOpen}
+          aria-controls="main-navigation"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+          className="grid size-10 place-items-center rounded-xl border border-[#eeedfa] text-[#39394f] transition hover:bg-[#f2f1fe] md:hidden"
+        >
+          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
         <p className="mb-3 hidden px-2 text-[11px] font-semibold uppercase tracking-[.14em] text-[#85849b] md:block">Main navigation</p>
-        <nav aria-label="Main navigation" className="flex flex-wrap gap-2 md:flex-col">
+        <nav id="main-navigation" aria-label="Main navigation" className={`${mobileMenuOpen ? 'flex' : 'hidden'} absolute left-3 right-3 top-full flex-col gap-2 rounded-2xl border border-[#eeedfa] bg-white p-3 shadow-xl md:static md:mt-0 md:flex md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none`}>
           {links.map(({ href, label, icon: Icon }) => {
             const active = pathname === href || (href === '/groups' && pathname.startsWith('/groups/') && pathname !== '/groups/discover')
-            return <Link key={href} href={href} aria-current={active ? 'page' : undefined} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${active ? 'bg-[#6256df] text-white shadow-sm' : 'text-[#39394f] hover:bg-[#f2f1fe]'}`}><Icon size={18} />{label}</Link>
+            return <Link key={href} href={href} onClick={() => setMobileMenuOpen(false)} aria-current={active ? 'page' : undefined} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${active ? 'bg-[#6256df] text-white shadow-sm' : 'text-[#39394f] hover:bg-[#f2f1fe]'}`}><Icon size={18} />{label}</Link>
           })}
-          {pathname.startsWith('/groups/') && <Link href={`${pathname.split('/').slice(0, 3).join('/')}/settle-up`} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${pathname.endsWith('/settle-up') ? 'bg-[#6256df] text-white' : 'text-[#39394f] hover:bg-[#f2f1fe]'}`}><ChartNoAxesColumn size={18} />Settle Up</Link>}
+          {pathname.startsWith('/groups/') && <Link href={`${pathname.split('/').slice(0, 3).join('/')}/settle-up`} onClick={() => setMobileMenuOpen(false)} aria-current={pathname.endsWith('/settle-up') ? 'page' : undefined} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${pathname.endsWith('/settle-up') ? 'bg-[#6256df] text-white' : 'text-[#39394f] hover:bg-[#f2f1fe]'}`}><ChartNoAxesColumn size={18} />Settle Up</Link>}
+          {tokens && <button onClick={() => { setMobileMenuOpen(false); clearTokens(); router.push('/login') }} className="mt-1 flex w-full items-center gap-3 rounded-xl border-t border-[#eeedfa] px-3 py-3 text-left text-sm font-medium text-[#66657d] hover:bg-[#f8f7ff] md:hidden"><LogOut size={18} />Sign out</button>}
         </nav>
         <div className="mt-auto hidden rounded-2xl bg-[#f3f2ff] p-3 md:block">
           <div className="flex items-center gap-3"><span className="grid size-9 place-items-center rounded-full bg-white text-[#6256df]"><CircleUserRound size={21} /></span><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold">Campus account</p><p className="text-xs text-[#77778f]">Shared expenses, simplified</p></div><ChevronDown size={16} className="text-[#77778f]" /></div>
