@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { ArrowLeftRight, ChartNoAxesColumn, ChevronDown, CircleUserRound, LayoutDashboard, LogOut, Menu, ReceiptText, UserPlus, UsersRound, WalletCards, X } from 'lucide-react'
+import { ArrowLeftRight, BookOpen, ChartNoAxesColumn, ChevronDown, CircleUserRound, LayoutDashboard, LogOut, Menu, ReceiptText, UserPlus, UsersRound, WalletCards, X } from 'lucide-react'
 import { useAuth } from '@/lib/auth-context'
 
 const links = [
@@ -12,6 +12,7 @@ const links = [
   { href: '/groups/discover', label: 'Find Groups', icon: UserPlus },
   { href: '/expenses', label: 'Expenses', icon: ReceiptText },
   { href: '/transactions', label: 'Transactions', icon: ArrowLeftRight },
+  { href: '/guide', label: 'How It Works', icon: BookOpen },
   { href: '/profile', label: 'Profile', icon: CircleUserRound },
 ]
 
