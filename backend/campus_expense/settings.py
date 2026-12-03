@@ -30,6 +30,7 @@ ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
     'n74bs7sq-8000.inc1.devtunnels.ms',
+    'split-guru-five.vercel.app'
 ]
 
 
