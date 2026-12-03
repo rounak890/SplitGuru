@@ -210,7 +210,9 @@ class ExpenseViewSet(viewsets.ModelViewSet):
         group_id = self.request.query_params.get('group')
         if group_id:
             qs = qs.filter(group_id=group_id)
-        return qs
+        # The auto-incrementing primary key follows insertion order, including
+        # expenses created on the same calendar date.
+        return qs.order_by('-id')
 
     def perform_create(self, serializer):
         group = serializer.validated_data['group']
