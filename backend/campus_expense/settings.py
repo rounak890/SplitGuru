@@ -26,7 +26,11 @@ SECRET_KEY = 'django-insecure-0om33zaq+8kl1=%^76+e9w-l$p=3zck&z20ze(yi*&h+)0l38y
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    'n74bs7sq-8000.inc1.devtunnels.ms',
+]
 
 
 # Application definition
@@ -94,7 +98,8 @@ WSGI_APPLICATION = 'campus_expense.wsgi.application'
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:3000",
-    "https://railing-womanlike-craftily.ngrok-free.dev",
+    # "https://railing-womanlike-craftily.ngrok-free.dev",
+    # "https://n74bs7sq-3000.inc1.devtunnels.ms"
 ]
 
 DATABASES = {
