@@ -36,7 +36,9 @@ class ExpenseSplitSerializer(serializers.ModelSerializer):
         fields = ['user', 'owed_amount']
 
 class ExpenseSerializer(serializers.ModelSerializer):
-    splits = ExpenseSplitSerializer(many=True, write_only=True)
+    # Keep splits readable on expense detail/list responses as well as writable
+    # when creating an expense so the frontend can show each member's share.
+    splits = ExpenseSplitSerializer(many=True)
     receipt_image = ScreenshotField(required=False, allow_null=True)
     class Meta:
         model = Expense

@@ -1,6 +1,9 @@
 import { publishTokens, Tokens } from './auth-context'
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api'
+const configuredApiUrl = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api')
+  .trim()
+  .replace(/\/+$/, '')
+const BASE_URL = configuredApiUrl.endsWith('/api') ? configuredApiUrl : `${configuredApiUrl}/api`
 const STORAGE_KEY = 'splitmate_tokens'
 let refreshInFlight: Promise<string | null> | null = null
 
