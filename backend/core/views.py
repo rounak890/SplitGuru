@@ -1,16 +1,17 @@
 from django.shortcuts import render
 from rest_framework import viewsets, permissions
-from rest_framework.decorators import action
+# viewset help to combine multiple CRUD veiws into single ones
+from rest_framework.decorators import action # this is used to create custom actions on the viewset
 from .models import Group, Expense
 from .serializers import GroupSerializer, ExpenseSerializer
 
 
-from django.db import connection
-from django.db import transaction
-from django.db.models import Q
+from django.db import connection # this is to execute raw SQL queries
+from django.db import transaction # this is to have atomic transactions
+from django.db.models import Q # this is used to perform complex queries with OR conditions
 from django.contrib.auth.models import User
 from rest_framework.views import APIView
-from rest_framework.generics import CreateAPIView
+from rest_framework.generics import CreateAPIView # this gives CRUD functionality to the view
 from rest_framework.response import Response
 from rest_framework import viewsets, permissions
 from .models import GroupMember, Settlement, Payment

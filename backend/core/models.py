@@ -8,7 +8,7 @@ class Group(models.Model):
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     class Meta:
-        db_table = 'groups'
+        db_table = 'groups' # this refers to the name of the database table is made in the postgres databse
 
 class GroupMember(models.Model):
     group = models.ForeignKey(Group, on_delete=models.CASCADE)
@@ -19,12 +19,12 @@ class GroupMember(models.Model):
         choices=[
             ('admin', 'Admin'), 
             ('member', 'Member')
-        ], 
+        ],  # these cjhoices define what valkues this field can have outside these no value can be given
         default='member'
         )
     class Meta:
         db_table = 'group_members'
-        unique_together = ('group', 'user')
+        unique_together = ('group', 'user')  # its is a UNIQUE CONSTRAINTS - 
 
 
 class Expense(models.Model):
